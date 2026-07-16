@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}উপসর্গ পরীক্ষা — Smart Doctor AI{% endblock %}
+{% block content %}
+<h1 data-bn="🩺 উপসর্গ পরীক্ষা" data-en="🩺 Symptom Checker">🩺 উপসর্গ পরীক্ষা</h1>
+<p class="muted"
+   data-bn="আপনার উপসর্গগুলো বাংলা বা ইংরেজিতে লিখুন (যেমন: জ্বর, মাথা ব্যথা, কাশি) অথবা 🎤 বোতাম চেপে বলুন।"
+   data-en="Type your symptoms in Bangla or English (e.g., fever, headache, cough) or press 🎤 and speak.">
+  আপনার উপসর্গগুলো বাংলা বা ইংরেজিতে লিখুন (যেমন: জ্বর, মাথা ব্যথা, কাশি) অথবা 🎤 বোতাম চেপে বলুন।
+</p>
+
+<div class="card">
+  <div class="input-row">
+    <textarea id="symptomInput" rows="3" maxlength="1000"
+      placeholder="যেমন: আমার জ্বর, মাথা ব্যথা আর শরীর ব্যথা করছে..."></textarea>
+    <button id="micBtn" class="mic-btn" title="বাংলায় বলুন / Speak in Bangla">🎤</button>
+  </div>
+  <div class="quick-chips">
+    <span class="muted small" data-bn="দ্রুত বাছাই:" data-en="Quick picks:">দ্রুত বাছাই:</span>
+    <button class="chip" data-text="জ্বর">জ্বর</button>
+    <button class="chip" data-text="মাথা ব্যথা">মাথা ব্যথা</button>
+    <button class="chip" data-text="কাশি">কাশি</button>
+    <button class="chip" data-text="সর্দি">সর্দি</button>
+    <button class="chip" data-text="পেটে ব্যথা">পেটে ব্যথা</button>
+    <button class="chip" data-text="পাতলা পায়খানা">পাতলা পায়খানা</button>
+    <button class="chip" data-text="বুক জ্বালাপোড়া">বুক জ্বালাপোড়া</button>
+    <button class="chip" data-text="শ্বাসকষ্ট">শ্বাসকষ্ট</button>
+  </div>
+  <div class="actions">
+    <button id="checkBtn" class="btn btn-primary"
+      data-bn="🔍 বিশ্লেষণ করুন" data-en="🔍 Analyze">🔍 বিশ্লেষণ করুন</button>
+    <button id="clearBtn" class="btn btn-ghost"
+      data-bn="মুছুন" data-en="Clear">মুছুন</button>
+  </div>
+  <p id="micStatus" class="muted small" hidden></p>
+</div>
+
+<div id="loading" class="loading" hidden>
+  <div class="spinner"></div>
+  <span data-bn="বিশ্লেষণ চলছে..." data-en="Analyzing...">বিশ্লেষণ চলছে...</span>
+</div>
+
+<div id="resultArea" hidden></div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='checker.js') }}"></script>
+{% endblock %}

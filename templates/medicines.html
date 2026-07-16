@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}ওষুধের তথ্য — Smart Doctor AI{% endblock %}
+{% block content %}
+<h1 data-bn="💊 ওষুধের তথ্য ও দাম" data-en="💊 Medicine Info &amp; Prices">💊 ওষুধের তথ্য ও দাম</h1>
+
+<form class="card search-form" method="get" action="/medicines">
+  <input type="text" name="q" value="{{ query }}" maxlength="100"
+         placeholder="ওষুধের নাম বা জেনেরিক লিখুন — যেমন: Napa, Paracetamol, গ্যাস্ট্রিক...">
+  <button class="btn btn-primary" type="submit" data-bn="খুঁজুন" data-en="Search">খুঁজুন</button>
+  {% if query %}<a class="btn btn-ghost" href="/medicines" data-bn="সব দেখুন" data-en="Show all">সব দেখুন</a>{% endif %}
+</form>
+
+{% if medicines %}
+<p class="muted small">{{ medicines|length }} <span data-bn="টি ওষুধ পাওয়া গেছে" data-en="medicines found">টি ওষুধ পাওয়া গেছে</span></p>
+<div class="grid">
+  {% for m in medicines %}
+  <div class="card med-card">
+    <div class="med-head">
+      <h3>{{ m.brand }}</h3>
+      <span class="badge badge-price">৳ {{ m.price_bdt }}</span>
+    </div>
+    <p class="muted small">{{ m.generic }} · {{ m.company }} · {{ m.type }}</p>
+    <p><strong data-bn="ব্যবহার:" data-en="Use:">ব্যবহার:</strong>
+       <span data-bn="{{ m.usage_bn }}" data-en="{{ m.usage_en }}">{{ m.usage_bn }}</span></p>
+    <p><strong data-bn="সেবনবিধি:" data-en="Dosage:">সেবনবিধি:</strong> {{ m.dosage }}</p>
+    <p class="warning-text">⚠️ <span data-bn="{{ m.warning_bn }}" data-en="{{ m.warning_en }}">{{ m.warning_bn }}</span></p>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card empty">
+  <p data-bn="দুঃখিত, কোনো ওষুধ পাওয়া যায়নি। অন্য নাম দিয়ে খুঁজে দেখুন।"
+     data-en="Sorry, no medicines found. Try a different name.">
+     দুঃখিত, কোনো ওষুধ পাওয়া যায়নি। অন্য নাম দিয়ে খুঁজে দেখুন।</p>
+</div>
+{% endif %}
+
+<p class="disclaimer"
+   data-bn="⚠️ দামগুলো আনুমানিক এবং পরিবর্তনশীল। যেকোনো ওষুধ সেবনের আগে ডাক্তার বা ফার্মাসিস্টের পরামর্শ নিন। অ্যান্টিবায়োটিক কখনোই প্রেসক্রিপশন ছাড়া খাবেন না।"
+   data-en="⚠️ Prices are approximate and may change. Consult a doctor or pharmacist before taking any medicine. Never take antibiotics without a prescription.">
+  ⚠️ দামগুলো আনুমানিক এবং পরিবর্তনশীল। যেকোনো ওষুধ সেবনের আগে ডাক্তার বা ফার্মাসিস্টের পরামর্শ নিন। অ্যান্টিবায়োটিক কখনোই প্রেসক্রিপশন ছাড়া খাবেন না।
+</p>
+{% endblock %}

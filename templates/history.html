@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}স্বাস্থ্য ইতিহাস — Smart Doctor AI{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1 data-bn="📊 স্বাস্থ্য ইতিহাস" data-en="📊 Health History">📊 স্বাস্থ্য ইতিহাস</h1>
+  {% if entries %}
+  <button id="clearAllBtn" class="btn btn-danger-ghost"
+          data-bn="🗑️ সব মুছুন" data-en="🗑️ Clear all">🗑️ সব মুছুন</button>
+  {% endif %}
+</div>
+<p class="muted"
+   data-bn="আপনার আগের সব উপসর্গ পরীক্ষার ফলাফল এখানে সংরক্ষিত — সম্পূর্ণ অফলাইনে, আপনার ডিভাইসেই।"
+   data-en="All your previous symptom checks are saved here — fully offline, on your own device.">
+  আপনার আগের সব উপসর্গ পরীক্ষার ফলাফল এখানে সংরক্ষিত — সম্পূর্ণ অফলাইনে, আপনার ডিভাইসেই।
+</p>
+
+{% if entries %}
+<div class="history-list">
+  {% for e in entries %}
+  <div class="card history-card" data-id="{{ e.id }}">
+    <div class="history-head">
+      <span class="muted small">🕒 {{ e.created_at }}</span>
+      {% if e.red_flag %}<span class="badge badge-danger" data-bn="⚠️ জরুরি" data-en="⚠️ Urgent">⚠️ জরুরি</span>{% endif %}
+      <button class="del-btn" title="মুছুন / Delete">✕</button>
+    </div>
+    <p><strong data-bn="উপসর্গ:" data-en="Symptoms:">উপসর্গ:</strong> {{ e.symptoms_text }}</p>
+    <p><strong data-bn="সম্ভাব্য অবস্থা:" data-en="Probable condition:">সম্ভাব্য অবস্থা:</strong>
+       {{ e.result_disease }} <span class="muted small">({{ e.confidence|int }}%)</span></p>
+    {% if e.advice %}<p class="muted small">💡 {{ e.advice }}</p>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card empty">
+  <p data-bn="এখনও কোনো ইতিহাস নেই। প্রথমে একটি উপসর্গ পরীক্ষা করুন।"
+     data-en="No history yet. Run a symptom check first.">
+     এখনও কোনো ইতিহাস নেই। প্রথমে একটি উপসর্গ পরীক্ষা করুন।</p>
+  <a href="/checker" class="btn btn-primary" data-bn="🩺 উপসর্গ পরীক্ষা করুন" data-en="🩺 Check symptoms">🩺 উপসর্গ পরীক্ষা করুন</a>
+</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='history.js') }}"></script>
+{% endblock %}

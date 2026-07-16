@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}ত্রুটি {{ code }} — Smart Doctor AI{% endblock %}
+{% block content %}
+<div class="card empty">
+  <h1>😕 {{ code }}</h1>
+  <p data-bn="{{ message_bn }}" data-en="{{ message_en }}">{{ message_bn }}</p>
+  <a href="/" class="btn btn-primary" data-bn="🏠 হোমে ফিরে যান" data-en="🏠 Back to home">🏠 হোমে ফিরে যান</a>
+</div>
+{% endblock %}

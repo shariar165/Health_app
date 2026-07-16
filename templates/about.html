@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}সম্পর্কে — Smart Doctor AI{% endblock %}
+{% block content %}
+<h1 data-bn="ℹ️ Smart Doctor AI সম্পর্কে" data-en="ℹ️ About Smart Doctor AI">ℹ️ Smart Doctor AI সম্পর্কে</h1>
+
+<div class="card">
+  <p data-bn="বাংলাদেশে লক্ষ লক্ষ মানুষ — বিশেষ করে নিম্ন-আয়ের বা দুর্বল ইন্টারনেট সংযোগের এলাকায় — দ্রুত ডাক্তারের পরামর্শ ও নির্ভরযোগ্য স্বাস্থ্য তথ্য থেকে বঞ্চিত। Smart Doctor AI সেই সমস্যার সমাধানে তৈরি: বাংলায় উপসর্গ লিখুন বা বলুন, ইন্টারনেট ছাড়াই তাৎক্ষণিক এআই-ভিত্তিক স্বাস্থ্য নির্দেশনা পান।"
+     data-en="Millions of people in Bangladesh — especially in low-income or low-connectivity areas — lack quick access to qualified doctors and reliable health advice. Smart Doctor AI was built to solve that: type or speak symptoms in Bangla and receive instant AI-based health guidance, even without internet.">
+    বাংলাদেশে লক্ষ লক্ষ মানুষ — বিশেষ করে নিম্ন-আয়ের বা দুর্বল ইন্টারনেট সংযোগের এলাকায় — দ্রুত ডাক্তারের পরামর্শ ও নির্ভরযোগ্য স্বাস্থ্য তথ্য থেকে বঞ্চিত। Smart Doctor AI সেই সমস্যার সমাধানে তৈরি: বাংলায় উপসর্গ লিখুন বা বলুন, ইন্টারনেট ছাড়াই তাৎক্ষণিক এআই-ভিত্তিক স্বাস্থ্য নির্দেশনা পান।
+  </p>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h3 data-bn="⚙️ প্রযুক্তি" data-en="⚙️ Technology">⚙️ প্রযুক্তি</h3>
+    <ul>
+      <li>Python + Flask (offline local web app)</li>
+      <li data-bn="নিয়মভিত্তিক লজিক + Decision Tree ML মডেল (scikit-learn, .pkl)"
+          data-en="Rule-based logic + Decision Tree ML model (scikit-learn, .pkl)">নিয়মভিত্তিক লজিক + Decision Tree ML মডেল (scikit-learn, .pkl)</li>
+      <li data-bn="SQLite — ওষুধ, ডাক্তার ও রোগীর ইতিহাস সংরক্ষণে"
+          data-en="SQLite — stores medicines, doctors and patient history">SQLite — ওষুধ, ডাক্তার ও রোগীর ইতিহাস সংরক্ষণে</li>
+      <li data-bn="ব্রাউজার Speech API — বাংলা ভয়েস ইনপুট (STT) ও আউটপুট (TTS)"
+          data-en="Browser Speech API — Bangla voice input (STT) and output (TTS)">ব্রাউজার Speech API — বাংলা ভয়েস ইনপুট (STT) ও আউটপুট (TTS)</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 data-bn="🎯 লক্ষ্য" data-en="🎯 Objectives">🎯 লক্ষ্য</h3>
+    <ul>
+      <li data-bn="সংযোগ নির্বিশেষে সবার জন্য প্রাথমিক স্বাস্থ্য নির্দেশনা"
+          data-en="Basic healthcare guidance for everyone, regardless of connectivity">সংযোগ নির্বিশেষে সবার জন্য প্রাথমিক স্বাস্থ্য নির্দেশনা</li>
+      <li data-bn="অযাচাইকৃত পরামর্শ ও ঝুঁকিপূর্ণ স্ব-চিকিৎসা কমানো"
+          data-en="Reduce unverified advice and unsafe self-treatment">অযাচাইকৃত পরামর্শ ও ঝুঁকিপূর্ণ স্ব-চিকিৎসা কমানো</li>
+      <li data-bn="স্বল্পশিক্ষিত ব্যবহারকারীদের জন্য ভয়েস-ফার্স্ট ব্যবহার"
+          data-en="Voice-first interaction for low-literacy users">স্বল্পশিক্ষিত ব্যবহারকারীদের জন্য ভয়েস-ফার্স্ট ব্যবহার</li>
+      <li data-bn="রোগীর ইতিহাস নিরাপদে, অফলাইনে সংরক্ষণ"
+          data-en="Store patient history securely, offline">রোগীর ইতিহাস নিরাপদে, অফলাইনে সংরক্ষণ</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 data-bn="🚀 ভবিষ্যৎ পরিকল্পনা" data-en="🚀 Future Plans">🚀 ভবিষ্যৎ পরিকল্পনা</h3>
+    <ul>
+      <li data-bn="লাইভ ডাক্তার চ্যাট (টেলিমেডিসিন)" data-en="Live doctor chat (telemedicine)">লাইভ ডাক্তার চ্যাট (টেলিমেডিসিন)</li>
+      <li data-bn="ফার্মেসি ম্যাপ ও স্টক" data-en="Pharmacy map with stock availability">ফার্মেসি ম্যাপ ও স্টক</li>
+      <li data-bn="QR-ভিত্তিক হেলথ আইডি" data-en="QR-based health ID">QR-ভিত্তিক হেলথ আইডি</li>
+      <li data-bn="হাসপাতাল/জাতীয় সিস্টেমে ডেটা সিঙ্ক" data-en="Data sync to hospital/national systems">হাসপাতাল/জাতীয় সিস্টেমে ডেটা সিঙ্ক</li>
+      <li data-bn="এনজিও/ক্লিনিকের জন্য অ্যানালিটিক্স ড্যাশবোর্ড" data-en="Analytics dashboard for NGOs/clinics">এনজিও/ক্লিনিকের জন্য অ্যানালিটিক্স ড্যাশবোর্ড</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 data-bn="📞 জরুরি নম্বর" data-en="📞 Emergency Numbers">📞 জরুরি নম্বর</h3>
+    <ul>
+      <li data-bn="জাতীয় জরুরি সেবা: ৯৯৯" data-en="National Emergency: 999">জাতীয় জরুরি সেবা: ৯৯৯</li>
+      <li data-bn="স্বাস্থ্য বাতায়ন: ১৬২৬৩" data-en="Health Helpline (Shastho Batayon): 16263">স্বাস্থ্য বাতায়ন: ১৬২৬৩</li>
+      <li data-bn="জাতীয় মানসিক স্বাস্থ্য হেল্পলাইন: ০১৬৮৮-৭০৯৯৬৫" data-en="National Mental Health Helpline: 01688-709965">জাতীয় মানসিক স্বাস্থ্য হেল্পলাইন: ০১৬৮৮-৭০৯৯৬৫</li>
+    </ul>
+  </div>
+</div>
+
+<p class="disclaimer"
+   data-bn="⚠️ Smart Doctor AI কোনো ডাক্তারের বিকল্প নয়। এটি শুধুমাত্র প্রাথমিক নির্দেশনা দেয়। গুরুতর বা দীর্ঘস্থায়ী সমস্যায় অবশ্যই রেজিস্টার্ড চিকিৎসকের শরণাপন্ন হোন।"
+   data-en="⚠️ Smart Doctor AI is not a substitute for a doctor. It only provides preliminary guidance. For serious or persistent problems, always consult a registered physician.">
+  ⚠️ Smart Doctor AI কোনো ডাক্তারের বিকল্প নয়। এটি শুধুমাত্র প্রাথমিক নির্দেশনা দেয়। গুরুতর বা দীর্ঘস্থায়ী সমস্যায় অবশ্যই রেজিস্টার্ড চিকিৎসকের শরণাপন্ন হোন।
+</p>
+{% endblock %}

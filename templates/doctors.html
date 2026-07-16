@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}ডাক্তার খুঁজুন — Smart Doctor AI{% endblock %}
+{% block content %}
+<h1 data-bn="🧑‍⚕️ ডাক্তার ও ক্লিনিক খুঁজুন" data-en="🧑‍⚕️ Find Doctors &amp; Clinics">🧑‍⚕️ ডাক্তার ও ক্লিনিক খুঁজুন</h1>
+
+<form class="card search-form" method="get" action="/doctors">
+  <select name="district">
+    <option value="" data-bn="সব জেলা" data-en="All districts">সব জেলা</option>
+    {% for d in districts %}
+    <option value="{{ d }}" {% if d == sel_district %}selected{% endif %}>{{ d }}</option>
+    {% endfor %}
+  </select>
+  <select name="specialty">
+    <option value="" data-bn="সব বিশেষত্ব" data-en="All specialties">সব বিশেষত্ব</option>
+    {% for s in specialties %}
+    <option value="{{ s }}" {% if s == sel_specialty %}selected{% endif %}>{{ s }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn btn-primary" type="submit" data-bn="খুঁজুন" data-en="Search">খুঁজুন</button>
+</form>
+
+{% if doctors %}
+<p class="muted small">{{ doctors|length }} <span data-bn="জন ডাক্তার পাওয়া গেছে" data-en="doctors found">জন ডাক্তার পাওয়া গেছে</span></p>
+<div class="grid">
+  {% for doc in doctors %}
+  <div class="card doc-card">
+    <h3>{{ doc.name }}</h3>
+    <p class="muted small">{{ doc.name_en }} · {{ doc.degree }}</p>
+    <p><span class="badge">{{ doc.specialty_bn }}</span> <span class="badge badge-district">📍 {{ doc.district }}</span></p>
+    <p><strong data-bn="হাসপাতাল:" data-en="Hospital:">হাসপাতাল:</strong> {{ doc.hospital }}</p>
+    <p><strong data-bn="চেম্বার:" data-en="Chamber:">চেম্বার:</strong> {{ doc.chamber }}</p>
+    <p><strong data-bn="সময়:" data-en="Hours:">সময়:</strong> {{ doc.hours }}</p>
+    <p><strong data-bn="ফি:" data-en="Fee:">ফি:</strong> ৳ {{ doc.fee_bdt }} ·
+       <strong data-bn="ফোন:" data-en="Phone:">ফোন:</strong> {{ doc.phone }}</p>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card empty">
+  <p data-bn="এই ফিল্টারে কোনো ডাক্তার পাওয়া যায়নি। অন্য জেলা বা বিশেষত্ব বেছে নিন।"
+     data-en="No doctors found for this filter. Try another district or specialty.">
+     এই ফিল্টারে কোনো ডাক্তার পাওয়া যায়নি। অন্য জেলা বা বিশেষত্ব বেছে নিন।</p>
+</div>
+{% endif %}
+
+<p class="disclaimer"
+   data-bn="ℹ️ এটি একটি নমুনা তালিকা (ডেমো ডেটা)। বাস্তব ব্যবহারে স্থানীয় যাচাইকৃত ডাক্তারদের তথ্য যুক্ত করতে হবে।"
+   data-en="ℹ️ This is a sample directory (demo data). In real deployment, verified local doctor data should be added.">
+  ℹ️ এটি একটি নমুনা তালিকা (ডেমো ডেটা)। বাস্তব ব্যবহারে স্থানীয় যাচাইকৃত ডাক্তারদের তথ্য যুক্ত করতে হবে।
+</p>
+{% endblock %}

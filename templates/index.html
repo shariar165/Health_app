@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1 data-bn="🏥 স্মার্ট ডাক্তার এআই" data-en="🏥 Smart Doctor AI">🏥 স্মার্ট ডাক্তার এআই</h1>
+  <p class="hero-sub"
+     data-bn="বাংলাদেশের মানুষের জন্য অফলাইন বাংলা স্বাস্থ্য সহকারী — উপসর্গ লিখুন বা বলুন, তাৎক্ষণিক স্বাস্থ্য পরামর্শ পান, ইন্টারনেট ছাড়াই।"
+     data-en="An offline Bangla health assistant for the people of Bangladesh — type or speak your symptoms and get instant health guidance, even without internet.">
+    বাংলাদেশের মানুষের জন্য অফলাইন বাংলা স্বাস্থ্য সহকারী — উপসর্গ লিখুন বা বলুন, তাৎক্ষণিক স্বাস্থ্য পরামর্শ পান, ইন্টারনেট ছাড়াই।
+  </p>
+  <a href="/checker" class="btn btn-primary btn-lg"
+     data-bn="🩺 উপসর্গ পরীক্ষা শুরু করুন" data-en="🩺 Start Symptom Check">🩺 উপসর্গ পরীক্ষা শুরু করুন</a>
+</section>
+
+<section class="grid">
+  <a class="card feature" href="/checker">
+    <div class="feature-icon">🤖</div>
+    <h3 data-bn="এআই উপসর্গ বিশ্লেষণ" data-en="AI Symptom Checker">এআই উপসর্গ বিশ্লেষণ</h3>
+    <p data-bn="বাংলায় উপসর্গ লিখুন — নিয়মভিত্তিক লজিক ও মেশিন লার্নিং মডেল সম্ভাব্য রোগ ও করণীয় জানাবে।"
+       data-en="Describe symptoms in Bangla — rule-based logic plus an ML model suggests probable conditions and what to do.">
+       বাংলায় উপসর্গ লিখুন — নিয়মভিত্তিক লজিক ও মেশিন লার্নিং মডেল সম্ভাব্য রোগ ও করণীয় জানাবে।</p>
+  </a>
+  <a class="card feature" href="/checker">
+    <div class="feature-icon">🗣️</div>
+    <h3 data-bn="বাংলা ভয়েস সাপোর্ট" data-en="Bangla Voice Support">বাংলা ভয়েস সাপোর্ট</h3>
+    <p data-bn="লিখতে না পারলেও সমস্যা নেই — মাইক্রোফোনে বলুন, উত্তরও শুনে নিন বাংলায়।"
+       data-en="Can't type? No problem — speak into the microphone and listen to the advice in Bangla.">
+       লিখতে না পারলেও সমস্যা নেই — মাইক্রোফোনে বলুন, উত্তরও শুনে নিন বাংলায়।</p>
+  </a>
+  <a class="card feature" href="/medicines">
+    <div class="feature-icon">💊</div>
+    <h3 data-bn="ওষুধের তথ্য ও দাম" data-en="Medicine Info &amp; Prices">ওষুধের তথ্য ও দাম</h3>
+    <p data-bn="বাংলাদেশের প্রচলিত ওষুধের দাম, সেবনবিধি, ব্যবহার ও সতর্কতা — সব এক জায়গায়।"
+       data-en="Prices, dosage, usage and warnings for common Bangladeshi medicines — all in one place.">
+       বাংলাদেশের প্রচলিত ওষুধের দাম, সেবনবিধি, ব্যবহার ও সতর্কতা — সব এক জায়গায়।</p>
+  </a>
+  <a class="card feature" href="/doctors">
+    <div class="feature-icon">🧑‍⚕️</div>
+    <h3 data-bn="ডাক্তার ও ক্লিনিক" data-en="Doctor &amp; Clinic Finder">ডাক্তার ও ক্লিনিক</h3>
+    <p data-bn="জেলা ও বিশেষত্ব অনুযায়ী ডাক্তার খুঁজুন — চেম্বার, সময় ও ফি সহ।"
+       data-en="Find doctors by district and specialty — with chamber, hours and fees.">
+       জেলা ও বিশেষত্ব অনুযায়ী ডাক্তার খুঁজুন — চেম্বার, সময় ও ফি সহ।</p>
+  </a>
+  <a class="card feature" href="/history">
+    <div class="feature-icon">📊</div>
+    <h3 data-bn="স্বাস্থ্য ইতিহাস" data-en="Health History">স্বাস্থ্য ইতিহাস</h3>
+    <p data-bn="আগের সব পরামর্শ ডিভাইসেই সংরক্ষিত থাকে — ফলো-আপে কাজে লাগবে।"
+       data-en="All previous consultations are stored on your device — useful for follow-ups.">
+       আগের সব পরামর্শ ডিভাইসেই সংরক্ষিত থাকে — ফলো-আপে কাজে লাগবে।</p>
+  </a>
+  <a class="card feature" href="/about">
+    <div class="feature-icon">🔒</div>
+    <h3 data-bn="সম্পূর্ণ অফলাইন" data-en="Fully Offline">সম্পূর্ণ অফলাইন</h3>
+    <p data-bn="সব তথ্য আপনার ডিভাইসে থাকে (SQLite) — ইন্টারনেট বা ডেটা খরচের প্রয়োজন নেই।"
+       data-en="All data stays on your device (SQLite) — no internet or data costs needed.">
+       সব তথ্য আপনার ডিভাইসে থাকে (SQLite) — ইন্টারনেট বা ডেটা খরচের প্রয়োজন নেই।</p>
+  </a>
+</section>
+{% endblock %}

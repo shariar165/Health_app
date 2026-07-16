@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Smart Doctor AI — স্মার্ট ডাক্তার এআই{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand">🏥 <span>Smart Doctor AI</span></a>
+    <nav class="nav">
+      <a href="/checker" class="nav-link">🩺 <span data-bn="উপসর্গ পরীক্ষা" data-en="Symptom Checker">উপসর্গ পরীক্ষা</span></a>
+      <a href="/medicines" class="nav-link">💊 <span data-bn="ওষুধ" data-en="Medicines">ওষুধ</span></a>
+      <a href="/doctors" class="nav-link">🧑‍⚕️ <span data-bn="ডাক্তার" data-en="Doctors">ডাক্তার</span></a>
+      <a href="/history" class="nav-link">📊 <span data-bn="ইতিহাস" data-en="History">ইতিহাস</span></a>
+      <a href="/about" class="nav-link">ℹ️ <span data-bn="সম্পর্কে" data-en="About">সম্পর্কে</span></a>
+    </nav>
+    <button id="langToggle" class="lang-btn" title="Switch language">EN</button>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <p data-bn="⚠️ এটি শুধুমাত্র প্রাথমিক স্বাস্থ্য নির্দেশনা — চূড়ান্ত রোগ নির্ণয় নয়। গুরুতর সমস্যায় অবশ্যই রেজিস্টার্ড ডাক্তারের পরামর্শ নিন। জরুরি সেবা: ৯৯৯ | স্বাস্থ্য বাতায়ন: ১৬২৬৩"
+       data-en="⚠️ This provides preliminary health guidance only — not a final diagnosis. Always consult a registered doctor for serious problems. Emergency: 999 | Health Helpline: 16263">
+      ⚠️ এটি শুধুমাত্র প্রাথমিক স্বাস্থ্য নির্দেশনা — চূড়ান্ত রোগ নির্ণয় নয়। গুরুতর সমস্যায় অবশ্যই রেজিস্টার্ড ডাক্তারের পরামর্শ নিন। জরুরি সেবা: ৯৯৯ | স্বাস্থ্য বাতায়ন: ১৬২৬৩
+    </p>
+    <p class="muted">Smart Doctor AI — Offline Bangla Health Assistant · Works without internet</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
